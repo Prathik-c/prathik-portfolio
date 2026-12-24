@@ -1,5 +1,4 @@
 import { Download } from "lucide-react";
-import { PROFILE } from "@/data/portfolio";
 
 interface ResumeButtonProps {
   variant?: "nav" | "primary" | "outline";
@@ -22,8 +21,8 @@ export function ResumeButton({
 
   return (
     <a
-      href={PROFILE.resumePath}
-      download="Prathik_C_Resume.pdf"
+      href="/resume.pdf"
+      download="Prathik-C-Resume.pdf"
       className={`inline-flex items-center justify-center gap-2 rounded-[2px] transition-colors duration-200 ${styles} ${className}`}
     >
       <Download className="w-3.5 h-3.5" aria-hidden="true" />
