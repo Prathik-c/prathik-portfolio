@@ -54,7 +54,7 @@ export default async function ProjectDetailPage({
           <span className="corner-bracket bottom-[-1px] right-[-1px] border-b-2 border-r-2" />
 
           <p className="font-display text-[11px] uppercase tracking-[0.2em] text-[#c8f135]">
-            {project.pieceLabel} {"//"} {project.shortTag}
+            {project.categoryLabel} {"//"} {project.shortTag}
           </p>
           <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#f4f6f1]">
             {project.title}

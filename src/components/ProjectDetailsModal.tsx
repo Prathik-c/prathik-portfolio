@@ -59,7 +59,7 @@ export function ProjectDetailsModal({ project, onClose }: ProjectDetailsModalPro
         <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-5">
           <div>
             <p className="font-display text-[11px] uppercase tracking-[0.2em] text-[#c8f135]">
-              {project.pieceLabel} {"//"} {project.shortTag}
+              {project.categoryLabel} {"//"} {project.shortTag}
             </p>
             <h2
               id="project-modal-title"

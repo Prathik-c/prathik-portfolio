@@ -1,6 +1,6 @@
 export interface ProjectItem {
   slug: "sentinelai" | "interview-analyzer" | "quiz-battle";
-  pieceLabel: string;
+  categoryLabel: string;
   title: string;
   subtitle: string;
   shortTag: string;
@@ -109,10 +109,10 @@ export const EDUCATION: EducationItem[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     slug: "sentinelai",
-    pieceLabel: "PIECE 03",
+    categoryLabel: "SENTINELAI",
     title: "SentinelAI",
     subtitle: "Local AI Security & Monitoring System",
-    shortTag: "PRIVACY-FIRST TELEMETRY",
+    shortTag: "PRIVACY-FIRST MONITORING",
     storyText:
       "I wanted to explore how artificial intelligence could make system monitoring smarter while keeping personal data private. This led me to build SentinelAI, a privacy-first local AI system that continuously monitors system health and identifies unusual behavioural patterns without depending on cloud services.",
     narrative: [
@@ -141,10 +141,10 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "interview-analyzer",
-    pieceLabel: "PIECE 04",
+    categoryLabel: "INTERVIEW ANALYZER",
     title: "AI Interview Analyzer",
     subtitle: "Adaptive Mock Interview Platform",
-    shortTag: "MULTIMODAL EVALUATION",
+    shortTag: "ADAPTIVE AI INTERVIEWS",
     storyText:
       "After exploring intelligent system monitoring, I wanted to apply AI to a more human-focused problem. Interview preparation is challenging, and I wanted to explore how AI could make practice more personalized and insightful. This inspired me to develop an adaptive interview platform that generates personalized questions and evaluates candidate responses using language processing, speech recognition and visual analysis.",
     narrative: [
@@ -168,10 +168,10 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "quiz-battle",
-    pieceLabel: "PIECE 05",
+    categoryLabel: "QUIZ BATTLE",
     title: "Quiz Battle",
     subtitle: "Real-Time Multiplayer Quiz Game",
-    shortTag: "SYNCHRONIZED SYSTEMS",
+    shortTag: "REAL-TIME MULTIPLAYER",
     storyText:
       "My development journey also pushed me beyond AI and into full-stack engineering. I wanted to understand how applications communicate in real time and how multiple users can interact through a synchronized system. This led me to build Quiz Battle, a multiplayer quiz platform using Spring Boot, React, MySQL and WebSockets.",
     narrative: [

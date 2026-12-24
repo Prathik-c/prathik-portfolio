@@ -40,14 +40,13 @@ const EXIT_VECTORS = [
   { xPercent: 95, yPercent: 85, rotateX: -38, rotateY: 46, rotation: -22, z: -540 },
 ] as const;
 
-// Compact mobile break offsets for the 6 interlocking SVG pieces
-const MOBILE_BREAK_VECTORS = [
-  { x: -18, y: -14, rotation: -8 },
-  { x: 0, y: -18, rotation: 5 },
-  { x: 18, y: -12, rotation: 8 },
-  { x: -18, y: 14, rotation: 7 },
-  { x: 0, y: 18, rotation: -6 },
-  { x: 18, y: 14, rotation: -8 },
+const MOBILE_FLOAT_CLASSES = [
+  "mobile-float-1",
+  "mobile-float-2",
+  "mobile-float-3",
+  "mobile-float-4",
+  "mobile-float-5",
+  "mobile-float-6",
 ] as const;
 
 function PieceStoryContent({
@@ -203,12 +202,6 @@ export function StorySequence() {
   const heroFragRefs = useRef<Array<HTMLDivElement | null>>([]);
   const highlightRefs = useRef<Array<SVGSVGElement | null>>([]);
   const sharpStoryRefs = useRef<Array<HTMLDivElement | null>>([]);
-
-  // Mobile refs
-  const mobileBreakRef = useRef<HTMLDivElement>(null);
-  const mobileSvgPieceRefs = useRef<Array<SVGGElement | null>>([]);
-  const mobileCardRefs = useRef<Array<HTMLElement | null>>([]);
-  const mobileContactRef = useRef<HTMLDivElement>(null);
 
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const clipPrefix = useId().replace(/:/g, "");
@@ -546,121 +539,7 @@ export function StorySequence() {
     );
 
     // =========================================================================
-    // MOBILE (< 768px) with motion enabled: Scroll-controlled puzzle break + cards
-    // =========================================================================
-    mm.add(
-      "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        const breakEl = mobileBreakRef.current;
-        const svgPieces = mobileSvgPieceRefs.current.filter(Boolean) as SVGGElement[];
-
-        if (breakEl && svgPieces.length > 0) {
-          svgPieces.forEach((el, idx) => {
-            const p = SIX_PUZZLE_PIECES[idx];
-            gsap.set(el, {
-              svgOrigin: `${p.cxPct * 10} ${p.cyPct * 10}`,
-              x: 0,
-              y: 0,
-              rotation: 0,
-              opacity: 1,
-            });
-          });
-
-          const breakTl = gsap.timeline({
-            scrollTrigger: {
-              trigger: breakEl,
-              start: "top 82%",
-              end: "bottom 28%",
-              scrub: 0.45,
-              invalidateOnRefresh: true,
-            },
-          });
-
-          svgPieces.forEach((el, idx) => {
-            const vec = MOBILE_BREAK_VECTORS[idx];
-            breakTl.to(
-              el,
-              {
-                x: vec.x * 2.8,
-                y: vec.y * 2.4,
-                rotation: vec.rotation,
-                opacity: 0.85,
-                ease: "power2.inOut",
-              },
-              0
-            );
-          });
-        }
-
-        // Each of the 6 story pieces enters with subtle alternating tilt & settles flat
-        mobileCardRefs.current.forEach((card, idx) => {
-          if (!card) return;
-          const dir = idx % 2 === 0 ? -1 : 1;
-
-          gsap.fromTo(
-            card,
-            {
-              x: dir * 24,
-              y: 36,
-              rotateX: 10,
-              rotateY: dir * 6,
-              scale: 0.94,
-              opacity: 0.15,
-            },
-            {
-              x: 0,
-              y: 0,
-              rotateX: 0,
-              rotateY: 0,
-              scale: 1,
-              opacity: 1,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: card,
-                start: "top 92%",
-                end: "top 46%",
-                scrub: 0.45,
-                invalidateOnRefresh: true,
-              },
-            }
-          );
-        });
-
-        const contactEl = mobileContactRef.current;
-        if (contactEl) {
-          gsap.fromTo(
-            contactEl,
-            { y: 28, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: contactEl,
-                start: "top 88%",
-                end: "top 55%",
-                scrub: 0.45,
-                invalidateOnRefresh: true,
-              },
-            }
-          );
-        }
-
-        const onMobileResize = () => {
-          cancelAnimationFrame(rafId);
-          rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
-        };
-        window.addEventListener("resize", onMobileResize, { passive: true });
-
-        return () => {
-          cancelAnimationFrame(rafId);
-          window.removeEventListener("resize", onMobileResize);
-        };
-      }
-    );
-
-    // =========================================================================
-    // REDUCED MOTION: Ensure everything is flat, visible, and readable immediately
+    // REDUCED MOTION: Ensure desktop fallback is flat, visible, and readable
     // =========================================================================
     mm.add("(prefers-reduced-motion: reduce)", () => {
       if (baseHeroRef.current) {
@@ -675,21 +554,6 @@ export function StorySequence() {
           y: 0,
           pointerEvents: "auto",
         });
-      }
-      mobileCardRefs.current.forEach((card) => {
-        if (card) {
-          gsap.set(card, {
-            x: 0,
-            y: 0,
-            rotateX: 0,
-            rotateY: 0,
-            scale: 1,
-            opacity: 1,
-          });
-        }
-      });
-      if (mobileContactRef.current) {
-        gsap.set(mobileContactRef.current, { y: 0, opacity: 1 });
       }
     });
 
@@ -875,133 +739,31 @@ export function StorySequence() {
       </div>
 
       {/* ================================================================= */}
-      {/* MOBILE (< 768px): Scroll-Controlled Puzzle Break + Story Pieces   */}
+      {/* MOBILE (< 768px): Stacked Sections with Playful Floating Cards    */}
       {/* ================================================================= */}
       <div className="block md:hidden overflow-x-clip">
         <HeroSection isFragment={false} />
 
-        {/* Interactive scroll-controlled 6-piece SVG break preview */}
         <section
-          aria-label="Puzzle breaking into six story pieces"
-          className="bg-[#0A0A0A] px-6 pt-6 pb-8 overflow-x-clip"
+          aria-label="Developer story cards"
+          className="bg-[#0A0A0A] px-5 pt-6 pb-16 overflow-x-clip"
         >
-          <div ref={mobileBreakRef} className="mx-auto max-w-[340px]">
-            <svg
-              viewBox="-90 -70 1180 1140"
-              className="w-full h-auto overflow-visible"
-              role="img"
-              aria-label="Six interlocking puzzle pieces separating on scroll"
-            >
-              {SIX_PUZZLE_PIECES.map((piece, idx) => (
-                <g
-                  key={`mob-svg-${piece.id}`}
-                  ref={(el) => {
-                    mobileSvgPieceRefs.current[idx] = el;
-                  }}
-                >
-                  <path
-                    d={piece.borderPathD}
-                    fill={idx % 2 === 0 ? "#181d13" : "#12160e"}
-                    stroke="#C8F135"
-                    strokeOpacity={0.75}
-                    strokeWidth="6"
-                  />
-                </g>
-              ))}
-            </svg>
+          <div className="mx-auto max-w-md space-y-8">
+            {SIX_PUZZLE_PIECES.map((piece, idx) => (
+              <article
+                key={`mobile-card-${piece.id}`}
+                style={{
+                  boxShadow: "0 2px 0 #6B7F1F, 0 5px 0 #2F380E",
+                }}
+                className={`${MOBILE_FLOAT_CLASSES[idx]} border border-[#C8F135]/45 bg-gradient-to-br from-[#20261A] to-[#11140E] p-6 text-left transition-[border-color] duration-200 hover:border-[#C8F135]/80 active:border-[#C8F135]`}
+              >
+                <PieceStoryContent piece={piece} onOpenProject={openProjectModal} />
+              </article>
+            ))}
           </div>
         </section>
 
-        {/* 6 Story Pieces with scroll-scrubbed 3D entrance settling flat */}
-        <section
-          aria-label="Developer story pieces"
-          className="bg-[#0A0A0A] px-5 pb-14 space-y-7 overflow-x-clip"
-          style={{ perspective: "900px" }}
-        >
-          <div className="mx-auto max-w-md space-y-7">
-            <article
-              ref={(el) => {
-                mobileCardRefs.current[0] = el;
-              }}
-              style={{
-                willChange: "transform",
-                boxShadow: "0 2px 0 #6B7F1F, 0 5px 0 #2F380E",
-              }}
-              className="border border-[#C8F135]/45 bg-gradient-to-br from-[#20261A] to-[#11140E] p-6 text-left"
-            >
-              <PieceStoryContent piece={SIX_PUZZLE_PIECES[0]} onOpenProject={openProjectModal} />
-            </article>
-
-            <article
-              ref={(el) => {
-                mobileCardRefs.current[1] = el;
-              }}
-              style={{
-                willChange: "transform",
-                boxShadow: "0 2px 0 #6B7F1F, 0 5px 0 #2F380E",
-              }}
-              className="border border-[#C8F135]/45 bg-gradient-to-br from-[#20261A] to-[#11140E] p-6 text-left"
-            >
-              <PieceStoryContent piece={SIX_PUZZLE_PIECES[1]} onOpenProject={openProjectModal} />
-            </article>
-
-            <article
-              ref={(el) => {
-                mobileCardRefs.current[2] = el;
-              }}
-              style={{
-                willChange: "transform",
-                boxShadow: "0 2px 0 #6B7F1F, 0 5px 0 #2F380E",
-              }}
-              className="border border-[#C8F135]/45 bg-gradient-to-br from-[#20261A] to-[#11140E] p-6 text-left"
-            >
-              <PieceStoryContent piece={SIX_PUZZLE_PIECES[2]} onOpenProject={openProjectModal} />
-            </article>
-
-            <article
-              ref={(el) => {
-                mobileCardRefs.current[3] = el;
-              }}
-              style={{
-                willChange: "transform",
-                boxShadow: "0 2px 0 #6B7F1F, 0 5px 0 #2F380E",
-              }}
-              className="border border-[#C8F135]/45 bg-gradient-to-br from-[#20261A] to-[#11140E] p-6 text-left"
-            >
-              <PieceStoryContent piece={SIX_PUZZLE_PIECES[3]} onOpenProject={openProjectModal} />
-            </article>
-
-            <article
-              ref={(el) => {
-                mobileCardRefs.current[4] = el;
-              }}
-              style={{
-                willChange: "transform",
-                boxShadow: "0 2px 0 #6B7F1F, 0 5px 0 #2F380E",
-              }}
-              className="border border-[#C8F135]/45 bg-gradient-to-br from-[#20261A] to-[#11140E] p-6 text-left"
-            >
-              <PieceStoryContent piece={SIX_PUZZLE_PIECES[4]} onOpenProject={openProjectModal} />
-            </article>
-
-            <article
-              ref={(el) => {
-                mobileCardRefs.current[5] = el;
-              }}
-              style={{
-                willChange: "transform",
-                boxShadow: "0 2px 0 #6B7F1F, 0 5px 0 #2F380E",
-              }}
-              className="border border-[#C8F135]/45 bg-gradient-to-br from-[#20261A] to-[#11140E] p-6 text-left"
-            >
-              <PieceStoryContent piece={SIX_PUZZLE_PIECES[5]} onOpenProject={openProjectModal} />
-            </article>
-          </div>
-        </section>
-
-        <div ref={mobileContactRef}>
-          <ContactSection fullScreen />
-        </div>
+        <ContactSection fullScreen />
       </div>
 
       {/* Shareable project details overlay */}

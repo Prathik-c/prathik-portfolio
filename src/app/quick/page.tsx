@@ -104,7 +104,7 @@ export default function QuickViewPage() {
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                   <div>
                     <p className="font-display text-[11px] uppercase tracking-[0.18em] text-[#767d72]">
-                      {project.pieceLabel} {"//"} {project.shortTag}
+                      {project.categoryLabel} {"//"} {project.shortTag}
                     </p>
                     <h3 className="mt-1 font-display text-2xl font-bold text-[#f4f6f1]">
                       {project.title}
