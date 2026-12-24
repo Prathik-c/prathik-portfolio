@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #0a0a0a;
+  --bg-surface: #11140e;
+  --bg-elevated: #20261a;
+  --accent-lime: #c8f135;
+  --accent-lime-hover: #d8ff4d;
+  --accent-lime-dim: rgba(200, 241, 53, 0.14);
+  --accent-lime-border: rgba(200, 241, 53, 0.34);
+  --text-primary: #f4f6f1;
+  --text-secondary: #9ca397;
+  --text-muted: #767d72;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-primary);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-foreground: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-lime-accent: var(--accent-lime);
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-space-grotesk), "Space Grotesk", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--accent-lime);
+  color: #070807;
+}
+
+/* Signature crisp focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 3px;
+}
+
+/* Subtle diagonal technical grid & lime glow rays matching reference screenshot */
+.hero-ray-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(200, 241, 53, 0.08) 25%,
+    rgba(200, 241, 53, 0.55) 50%,
+    rgba(200, 241, 53, 0.08) 75%,
+    transparent 100%
+  );
+  box-shadow: 0 0 18px rgba(200, 241, 53, 0.25);
+}
+
+.font-display {
+  font-family: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+}
+
+/* Subtle corner bracket utilities */
+.corner-bracket {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(200, 241, 53, 0.72);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
